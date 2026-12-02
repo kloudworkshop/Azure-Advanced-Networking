@@ -74,19 +74,33 @@ In this section, you will create a virtual network and a subnet.
 
 In this section, you will create three VMs, that will be in the same availability set, for the backend pool of the load balancer, add the VMs to the backend pool, and then install IIS on the three VMs to test the load balancer.
 
-1. On the Azure portal, open the **PowerShell** session within the **Cloud Shell** pane.
+1. Search for and select `Deploy a custom template`.
 
-1. On the toolbar of the Cloud Shell pane, select the **Manage files** icon, in the drop-down menu, select **Upload**, and upload the following files  ***azuredeploy.json***, ***azuredeploy.parameters.json*** into the Cloud Shell home directory from the source folder **C:\Allfiles\M04**..
+1. On the custom deployment page, select **Build you own template in the editor**.
 
-1. Deploy the following ARM templates to create the VMs needed for this exercise:
+1. On the edit template page, select **Load file**.
 
-   >**Note**: You will be prompted to provide an Admin password.  Use **Pa55w.rd1234abc**
+1. Locate and select the **\\Allfiles\\Labs\\M04\\azuredeploy.json** file and select **Open**.
 
-   ```powershell
-   $RGName = "IntLB-RG"
-   
-   New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateFile azuredeploy.json -TemplateParameterFile azuredeploy.parameters.json
-   ```
+1. Select **Save**.
+
+1. Select **Edit parameters** and load the **\\Allfiles\\Labs\\M04\\azuredeploy.parameters.json** file.
+
+1. Select **Save**.
+
+1. Use the following information to complete the fields on the custom deployment page, leaving all other fields with the default value.
+
+    | Setting       | Value         |
+    | ---           | ---           |
+    | Subscription  | your Azure subscription |
+    | Resource group | `"IntLB-RG"` (If necessary, select **Create new**) |
+    | Location | **UK West** |
+    | Vm Size | Click 'Change size' and select B-Series v2 drop down list and select **B4s_v2** |
+    | Password      | **Pa55w.rd1234abc** |
+
+    >**Note**: If you receive an error that the VM size is unavailable, select a SKU that is available in your subscription and has at least 2 cores.
+
+1. Select **Review + Create** and then select **Create**.
 
 >**Note** It may take 10-20 mins to create these three VMs. 
 >**Wait for the deployment to finish before moving to the next task**
@@ -206,7 +220,7 @@ In this section, you will create a test VM, and then test the load balancer.
    | Region               | **(UK) UK West**                             |
    | Availability options | **No infrastructure redundancy required**    |
    | Image                | **Windows Server 2025 Datacenter - x64 Gen 2**   |
-   | Size                 | **Standard_DS2_v3 - 2 vcpu, 8 GiB memory** |
+   | Size                 | **B4s_v2 - 4 vcpu, 16 GiB memory** |
    | Username             | **TestUser**                                 |
    | Password             | **Pa55w.rd1234abc**   |
    | Confirm password     | **Pa55w.rd1234abc** |
