@@ -42,7 +42,7 @@ In this section, you will create a virtual network and a subnet.
    | Subscription   | Select your subscription                   |
    | Resource group | Select **Create  new**  Name: **IntLB-RG** |
    | Name           | **IntLB-VNet**                             |
-   | Region         | **(Asia Pacific) SouthEast Asia**                           |
+   | Region         | **(UK) UK West Asia**                           |
 
 1. Click **Next**.
 
@@ -106,7 +106,7 @@ In this section, you will create an internal Standard SKU load balancer.
    | Subscription          | Select your subscription |
    | Resource group        | **IntLB-RG**             |
    | Name                  | **myIntLoadBalancer**    |
-   | Region                | **(Asia Pacific) SouthEast Asia**         |
+   | Region                | **(UK) UK West**         |
    | SKU                   | **Standard**             |
    | Type                  | **Internal**             |
    | Tier                  | **Regional**             |
