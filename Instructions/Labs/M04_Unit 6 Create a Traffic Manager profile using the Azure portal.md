@@ -10,7 +10,7 @@ In this exercise, you will create a Traffic Manager profile to deliver high avai
 
 ### Estimated time: 35 minutes
 
-You will create two instances of a web application deployed in two different regions (East US and West Europe). The East US region will act as a primary endpoint for Traffic Manager, and the West Europe region will act as a failover endpoint.
+You will create two instances of a web application deployed in two different regions (West US3 and UK West). The West US3 region will act as a primary endpoint for Traffic Manager, and the UK West region will act as a failover endpoint.
 
 You will then create a Traffic Manager profile based on endpoint priority. This profile will direct user traffic to the primary site running the web application. Traffic Manager will continuously monitor the web application, and if the primary site in East US is unavailable, it will provide automatic failover to the backup site in West Europe.
 
@@ -39,12 +39,12 @@ In this section, you will create two instances of a web application deployed in 
    | ---------------- | ------------------------------------------------------------ |
    | Subscription     | Select your subscription                                     |
    | Resource group   | Select **Create  new**  Name: **Contoso-RG-TM1**             |
-   | Name             | **ContosoWebAppSEAxx** (where xx are your initials to make the name unique) |
+   | Name             | **ContosoWebAppWUS3xx** (where xx are your initials to make the name unique) |
    | Publish          | **Code**                                                     |
    | Runtime stack    | **ASP.NET V4.8**                                             |
    | Operating system | **Windows**                                                  |
-   | Region           | **SouthEast Asia**                                                  |
-   | Windows Plan     | Select **Create  new**  Name: **ContosoAppServicePlanSEA** |
+   | Region           | **West US 3**                                                  |
+   | Windows Plan     | Select **Create  new**  Name: **ContosoAppServicePlanWUS3** |
    | Pricing Plan     | **Accept the default pricing plan**               |
 
 
@@ -63,9 +63,9 @@ In this section, you will create two instances of a web application deployed in 
    | **Setting**    | **Value**                                                    |
    | -------------- | ------------------------------------------------------------ |
    | Resource group | Select  Name: **Contoso-RG-TM1**             |
-   | Name           | **ContosoWebAppWEexx** (where xx are your initials to make the name unique)  |
-   | Region         | **West Europe**                                              |
-   | Windows Plan   | Select **Create  new**  Name: **ContosoAppServicePlanWE** |
+   | Name           | **ContosoWebAppUKWxx** (where xx are your initials to make the name unique)  |
+   | Region         | **UK West**                                              |
+   | Windows Plan   | Select **Create  new**  Name: **ContosoAppServicePlanUKW** |
 
 1. Wait for both deployments to complete.
 
@@ -104,7 +104,7 @@ Now you will create a Traffic Manager profile that directs user traffic based on
 
 ## Task 3: Add Traffic Manager endpoints
 
-In this section, you will add the website in the East US as the primary endpoint to route all the user traffic. You will then add the website in West Europe as a failover endpoint. If the primary endpoint becomes unavailable, then traffic will automatically be routed to the failover endpoint.
+In this section, you will add the website in West US 3 as the primary endpoint to route all the user traffic. You will then add the website in UK West as a failover endpoint. If the primary endpoint becomes unavailable, then traffic will automatically be routed to the failover endpoint.
 
 1. On the Azure portal home page, select **All resources**, then select on **Contoso-TMProfile** in the resources list.
 
@@ -119,7 +119,7 @@ In this section, you will add the website in the East US as the primary endpoint
    | Type                 | **Azure endpoint**                |
    | Name                 | **myPrimaryEndpoint**             |
    | Target resource type | **App Service**                   |
-   | Target resource      | **ContosoWebAppEastUS (East US)** |
+   | Target resource      | **ContosoWebApp (West US 3)** |
    | Priority             | **1**                             |
 
 
@@ -130,7 +130,7 @@ In this section, you will add the website in the East US as the primary endpoint
    | **Setting**     | **Value**                                 |
    | --------------- | ----------------------------------------- |
    | Name            | **myFailoverEndpoint**                    |
-   | Target resource | **ContosoWebAppWestEurope (West Europe)** |
+   | Target resource | **ContosoWebApp (UK West)** |
    | Priority        | **2**                                     |
 
 
