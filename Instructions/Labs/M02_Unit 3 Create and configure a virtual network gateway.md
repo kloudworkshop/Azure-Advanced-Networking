@@ -226,7 +226,7 @@ In this exercise, you will:
    | Establish bidirectional connectivity | Enable                       |
    | First connection name          | CoreServicesGW-to-ManufacturingGW |
    | Second connection name     |   ManufacturingGW-to-CoreServicesGW  
-   | Location                       | East US                           |
+   | Location                       | UK West                           |
 
 1. Select next, on the setting tabs use the following values:
 
