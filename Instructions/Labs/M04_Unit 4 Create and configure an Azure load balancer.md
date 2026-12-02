@@ -42,7 +42,7 @@ In this section, you will create a virtual network and a subnet.
    | Subscription   | Select your subscription                   |
    | Resource group | Select **Create  new**  Name: **IntLB-RG** |
    | Name           | **IntLB-VNet**                             |
-   | Region         | **(UK) UK West Asia**                           |
+   | Region         | **(UK) UK West**                           |
 
 1. Click **Next**.
 
