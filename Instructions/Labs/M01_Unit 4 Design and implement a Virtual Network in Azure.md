@@ -107,7 +107,7 @@ In this exercise, you will:
 | ------------ | ------------------ | --------------------- |
 | Basics       | Resource Group     | ContosoResourceGroup  |
 |              | Name               | ManufacturingVnet     |
-|              | Region             | (Europe) West Europe  |
+|              | Region             | (US) WestUS3  |
 | IP Addresses | IPv4 address space | 10.30.0.0/16          |
 
 
@@ -131,7 +131,7 @@ In this exercise, you will:
 | ------------ | ------------------ | -------------------- |
 | Basics       | Resource Group     | ContosoResourceGroup |
 |              | Name               | ResearchVnet         |
-|              | Region             | Southeast Asia       |
+|              | Region             | East Asia       |
 | IP Addresses | IPv4 address space | 10.40.0.0/16         |
 
 | **Subnet**           | **Subnet Template**| **Option**           | **Value**            |
