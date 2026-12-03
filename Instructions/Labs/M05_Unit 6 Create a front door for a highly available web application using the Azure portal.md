@@ -58,11 +58,11 @@ This exercise requires two instances of a web application that run in different 
    | Resource group   | Select (Create new) **ContosoResourceGroup**               |
    | Name             | Enter a unique Name for your web app. This example uses **WebAppContosoNE**. |
    | Publish          | Select **Code**.                                             |
-   | Runtime stack    | Select **.NET 8 (LTS)**.                                     |
+   | Runtime stack    | Select **.NET 10 (LTS)**.                                     |
    | Operating System | Select **Windows**.                                          |
-   | Region           | Select **North Europe**.                                       |
+   | Region           | Select **UK West**.                                       |
    | Windows Plan     | Select **Create new** Name: **myAppServicePlanNorthEurope**. |
-   | Princing Plan    | Select **Premium V4 POV4 (4 GB memory, 1 vCPU)**.        |
+   | Princing Plan    | Select Default entry      |
 
 1. Select the **Monitor and Secure** tab.
 
@@ -83,11 +83,11 @@ This exercise requires two instances of a web application that run in different 
    | Resource group   | Select the resource group **ContosoResourceGroup**               |
    | Name             | Enter a unique Name for your web app. This example uses **WebAppContosoWE**.|
    | Publish          | Select **Code**.                                             |
-   | Runtime stack    | Select **.NET 8 (LTS)**.                                     |
+   | Runtime stack    | Select **.NET 10 (LTS)**.                                     |
    | Operating System | Select **Windows**.                                          |
-   | Region           | Select **West Europe**.                                          |
+   | Region           | Select **West US 3**.                                          |
    | Windows Plan     | Select **Create new** Name: **myAppServicePlanWestEurope**. |
-   | Pricing Plan     | Select **Premium V4 POV4 (4 GB memory, 1 vCPU)**.        |
+   | Pricing Plan     | Select Default plan       |
 
 1. Select the **Monitor and Secure** tab.
 
@@ -114,9 +114,9 @@ Configure Azure Front Door to direct user traffic based on lowest latency betwee
    | Resource group location | Accept default setting                       |
    | Name                    | Enter a unique name in this subscription like **FrontDoor(yourinitials)**   |
    | Tier                    | **Standard**   |
-   | Endpoint Name           | **FDendpoint**   |
+   | Endpoint Name           | **UKWEndpoint**   |
    | Origin Type             | **App Service**  | 
-   | Origin host name        | Select **WebAppContosoNE-????** |
+   | Origin host name        | Select **WebAppContosoUKW-????** |
    
 
 1. Select **Review and Create**, and then select **Create**.
@@ -133,9 +133,9 @@ Configure Azure Front Door to direct user traffic based on lowest latency betwee
 
    | **Setting**             | **Value**                                    |
    | ----------------------- | -------------------------------------------- |
-   | Name                    |  **WebAppContosoWE**  |
+   | Name                    |  **WebAppContosoWUS3**  |
    | Origin Type             | **App Service**  | 
-   | host name        | Select **WebAppContosoWE-????** |
+   | host name        | Select **WebAppContosoWUS3-????** |
 
 1. Click **Add**
 
