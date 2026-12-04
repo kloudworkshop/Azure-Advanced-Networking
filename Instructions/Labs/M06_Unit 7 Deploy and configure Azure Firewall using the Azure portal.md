@@ -208,6 +208,8 @@ In this task, you will deploy the firewall into the virtual network with a firew
 
 1. Select **Create** and wait for the firewall deployment to complete.
 
+   >**Note:** It can take 10 minutes to deploy the firewall.
+
 1. When deployment of the firewall is completed, select **Go to resource**.
 
 1. On the **Overview** page of **Test-FW01**, on the right of the page, take a note of the **Firewall private IP** for this firewall (e.g., **10.0.1.4**).
