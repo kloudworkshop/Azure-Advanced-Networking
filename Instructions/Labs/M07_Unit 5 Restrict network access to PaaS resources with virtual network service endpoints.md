@@ -224,7 +224,7 @@ The steps necessary to restrict network access to resources created through Azur
 
 1. In the **Storage account blade**, under **Data storage**.
 
-1. Select **File shares**, and select **+ File share**.
+1. Select **Classic file shares**, and select **+ Classic file share**.
 
 1. On the **New file share** blade Enter **marketing** under **Name**, and then select **Next : Backup**., as shown in the following picture: 
    ![Graphical user interface, application Description automatically generated](../media/new-file-share.png)
