@@ -315,12 +315,12 @@ To test network access to a storage account, deploy a VM to each subnet.
 
    >The Azure file share successfully mapped to the Z drive.
 
-1. Confirm that the VM has no outbound connectivity to the internet from a command prompt:
+1. Confirm that the VM has no outbound connectivity to the internet from the PowerShell prompt:
 
- **ping** bing.com
+      Type **ping** bing.com
 
 
-You receive no replies because the network security group associated to the Private subnet does not allow outbound access to the internet.
+      You receive no replies because the network security group associated to the Private subnet does not allow outbound access to the internet.
 
 1. Close the remote desktop session to the ContosoPrivate VM.
 
