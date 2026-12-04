@@ -41,7 +41,7 @@ In this task, you will create the two spoke virtual networks each containing a s
    | -------------------- | -------------------------------- |
    | Resource Group       | Create new: Name: **fw-manager-rg**            |
    | Virtual Network Name | **Spoke-01**                 |
-   | Region             | **SoutheastAsia**                          |
+   | Region             | **North Europe**                          |
 
 1. Click **Next**.
 
@@ -71,7 +71,7 @@ In this task, you will create the two spoke virtual networks each containing a s
    | -------------------- | -------------------------------- |
    | Resource Group       | Select: **fw-managers-rg**            |
    | Virtual Network Name | **Spoke-02**                 |
-   | Region             | **SoutheastAsia**                          |
+   | Region             | **North Europe**                          |
    | Address space | ***Edit the default address space using the following settings***. |
    |**Address space details** | |
    | Starting address | **10.1.0.0** |
@@ -97,7 +97,7 @@ In this task you will create your secured virtual hub using Firewall Manager.
 
 5. For **Resource group**, select **fw-manager-rg**.
 
-6. For **Region**, select **SoutheastAsia**.
+6. For **Region**, select **North Europe**.
 
 7. For the **Secured virtual hub name**, enter **Hub-01**.
 
