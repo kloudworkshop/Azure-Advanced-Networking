@@ -234,10 +234,9 @@ In this task, on the Workload-SN subnet, you will configure the outbound default
    | ------------------------ | ------------------------ |
    | Subscription             | Select your subscription |
    | Resource group           | **Test-FW-RG**           |
-   | Region                   | **UK West**           |
    | Name                     | **Firewall-route**       |
    | Propagate gateway routes | **Yes**                  |
-
+   | Region                   | **UK West**           |
 
 1. Select **Review + create**.
 
@@ -259,7 +258,7 @@ In this task, on the Workload-SN subnet, you will configure the outbound default
 
 1. On **Route name**, enter **fw-dg**.
 
-1. On the **Destination address prefix** : Select **IP Addresses** from the drop-down list.
+1. On the **Destination type** : Select **IP Addresses**
 
 1. On **Destination IP addresses/CIDR ranges**, enter **0.0.0.0/0**.
 
