@@ -120,7 +120,7 @@ In this task you will create your secured virtual hub using Firewall Manager.
 
     > **[!NOTE]** 
     >
-    > This can take up to 30 minutes to deploy.
+    > This can take up to 45 minutes to deploy.
 
     ​
 
