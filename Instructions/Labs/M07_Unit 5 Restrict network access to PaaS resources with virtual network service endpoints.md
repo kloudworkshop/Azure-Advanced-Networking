@@ -39,7 +39,7 @@ In this exercise, you will:
    | -------------------- | -------------------------------- |
    | Resource Group       | Create new:  Name: **myResourceGroup**            |
    | Virtual Network Name | **CoreServicesVnet**                 |
-   | Location             | **SoutheastAsia**                          |
+   | Location             | **UKWest**                          |
 
 1. Click **Next**.
 
@@ -105,7 +105,7 @@ By default, all VMs in a subnet can communicate with all resources. You can limi
    | Subscription   | Select: your Subscription                                |
    | Resource group | Select: **myResourceGroup**                  |
    | Name           | **ContosoPrivate-nsg**                             |
-   | Region         | **SoutheastAsia**                                           |
+   | Region         | **UK West**                                           |
 
 1. select **Review + create**, then select **Create**:
 
@@ -210,11 +210,13 @@ The steps necessary to restrict network access to resources created through Azur
    | Subscription   | Select your subscription                                     |
    | Resource group | **myResourceGroup**                                        |
    | Name           | **contosostoragexx** (where xx are your initials to make it unique) |
-   | Region         | **SoutheastAsia**                                               |
-   | Performance    | **Standard** (general purpose v2)**                     |
+   | Primary service | Select **Azure Blob Storage or Azure Data Lake Storage**|
+   | Primary workload | **Leave blank**|
+   | Region         | **UK West**         |
+   | Performance    | **Standard** (general purpose v2)                     |
    | Redundancy    | **Locally-redundant storage (LRS)**                             |
 
-1. select **Review**, then select **Create**.
+1. select **Review and create**, then select **Create**.
 
 ## Task 7: Create a file share in the storage account
 
