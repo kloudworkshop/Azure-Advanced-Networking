@@ -130,7 +130,7 @@ In this task, you will create the workload virtual machine and place it in the W
     | Subscription  | your Azure subscription |
     | Resource group | `"Test-FW-RG"` (If necessary, select **Create new**) |
     | Location | **UK West** |
-    | Vm Size | Leave default selection |
+    | Vm Size | **Leave default selection** |
     | Password      | **Pa55w.rd1234abc** |
 
     >**Note**: If you receive an error that the VM size is unavailable, select "Change size" and select one of the other 2  SKU's that are available.
