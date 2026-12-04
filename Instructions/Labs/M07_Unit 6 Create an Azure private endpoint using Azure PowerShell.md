@@ -22,7 +22,7 @@ Private Endpoints can be created for different kinds of Azure services, such as 
 
 - Below steps will guide you through creating the required resource group and web app.
 
-1. Find and open **parameters.json** in M07 folder. Open it in Notepad and find the line "value": "GEN-UNIQUE". Replace the placeholder GEN-UNIQUE string with a unique value for your webapp name, and change the location value to 'southeastasia'. Save this change.
+1. Find and open **parameters.json** in M07 folder. Open it in Notepad and find the line "value": "GEN-UNIQUE". Replace the placeholder GEN-UNIQUE string with a unique value for your webapp name, and change the location value to 'ukwest'. Save this change.
 
 > You could use a name, for example: (***mywebapp***) + initials (***dpb***) + today's date (***311023***) = **mywebappdpb311023** to create a globally unique name.
 
