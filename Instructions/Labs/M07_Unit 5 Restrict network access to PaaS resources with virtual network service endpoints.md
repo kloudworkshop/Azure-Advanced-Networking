@@ -265,12 +265,6 @@ By default, storage accounts accept network connections from clients in any netw
  
 1. Select **Save**.
 
-1. Under **Security and Networking** for the storage account, select **Access keys**.
-
-1. Select **Show** for **key1**. Copy the key to Notepad as you'll have to manually enter it in a later step when mapping the file share to a drive letter in a VM.
-
-> Or, you can copy from here later when required.
-
 ## Task 9: Create virtual machines
 
 To test network access to a storage account, deploy a VM to each subnet.
@@ -288,11 +282,21 @@ To test network access to a storage account, deploy a VM to each subnet.
    ```
 1. When prompted for the ***adminpassword*** enter **Pa55w.rd1234abc**.
 
-1. When the deployment is complete (the deployment can take a few minutes), Minimise **Cloud Shell** and then go to the Azure portal home page, and then select **Virtual Machines**.
+1. When the deployment is complete (the deployment can take a few minutes), Close **Cloud Shell** 
+
+1. Open the Storage Account that you created in a previous step.
+
+1. Open the Classic file share **marketing**, that was created previously.
+
+1. Select **Connect**
+
+1. On the Connect blade, select **Show Script**.
+
+1. In the bottom right hand corner of the script, select the ***Copy to clipboard*** icon.
 
 ## Task 10: Confirm access to storage account
 
-1. Once the ContosoPrivate VM finishes creating, open the blade for the VM by selecting Go to resource. Select the Connect button, then select RDP.
+1. Once the **ContosoPrivate** VM finishes creating, open the blade for the VM by selecting Go to resource. Select the Connect button, then select RDP.
    ![Graphical user interface, application Description automatically generated](../media/private-virtual-machine-connect2.png)
 
 1. After selecting the Connect button and RDP, select the Download RDP File button. A Remote Desktop Protocol (.rdp) file is created and downloaded to your computer.
@@ -303,20 +307,13 @@ To test network access to a storage account, deploy a VM to each subnet.
 
 1. You may receive a certificate warning during the sign-in process. If you receive the warning, select Yes or Continue to proceed with the connection.
 
-1. On the ContosoPrivate VM, map the Azure file share to drive Z using PowerShell ISE. Before running the commands that follow, REPLACE **"storage-account-key"**, and **"storage-account-name"** (i.e. contosostoragexx)  with values you supplied and retrieved in the Create a storage account task.
+1. On the ContosoPrivate VM, map the Azure file share to drive Z using PowerShell ISE. 
 
->Replace the "<**Contents**>" leaving the speech marks.
+1. Open the **PowerShell ISE** (Elevated).
 
-```powershell
-$acctKey = ConvertTo-SecureString -String "<storage-account-key>" -AsPlainText -Force
+1. Paste the script you copied from the file share into the Console pane and press enter.
 
-$credential = New-Object System.Management.Automation.PSCredential -ArgumentList "Azure\<storage-account-name>", $acctKey
-
-New-PSDrive -Name Z -PSProvider FileSystem -Root "\\<storage-account-name>.file.core.windows.net\marketing" -Credential $credential -Persist
-
-```
-
-The Azure file share successfully mapped to the Z drive.
+   >The Azure file share successfully mapped to the Z drive.
 
 1. Confirm that the VM has no outbound connectivity to the internet from a command prompt:
 
@@ -333,7 +330,7 @@ You receive no replies because the network security group associated to the Priv
 
 1. When **ContosoPublic** ***(Virtual machine)*** appears in the search results, select it.
 
-1. Repeat steps ***1-6 from Task 10: Confirm access to storage account*** task for the **ContosoPublic VM**.  
+1. Repeat steps ***1-8 from Task 10: Confirm access to storage account*** task for the **ContosoPublic VM**.  
      
    ‎After a short wait, you receive a New-PSDrive : Access is denied error. Access is denied because the ContosoPublic VM is deployed in the Public subnet. The Public subnet does not have a service endpoint enabled for Azure Storage. The storage account only allows network access from the Private subnet, not the Public subnet.
 
