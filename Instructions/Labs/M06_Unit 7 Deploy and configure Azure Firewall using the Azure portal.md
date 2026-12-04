@@ -96,7 +96,7 @@ In this task, you will create a single virtual network with two subnets.
 
     | Setting | Value |
     | --- | --- |
-    | Subnet template | Select: **Azure Firewall** |
+    | Subnet purpose (drop down list) | Select: **Azure Firewall** |
     | Starting address | **10.0.1.0** |
 
 >**Note:** Notice that the Subnet name and Subnet size are automatically selected
@@ -109,23 +109,35 @@ In this task, you will create a single virtual network with two subnets.
 
 In this task, you will create the workload virtual machine and place it in the Workload-SN subnet created previously.
 
-1. On the Azure portal, open the **PowerShell** session within the **Cloud Shell** pane.
+1. Search for and select `Deploy a custom template`.
 
-1. In the toolbar of the Cloud Shell pane, select the **Upload/Download files** icon, in the drop-down menu, select **Upload** and upload the following files **firewall.json** and **firewall.parameters.json** into the Cloud Shell home directory one by one from the source folder **C:\Allfiles\M06**.
+1. On the custom deployment page, select **Build you own template in the editor**.
 
-1. Deploy the following ARM templates to create the VM needed for this exercise:
+1. On the edit template page, select **Load file**.
 
-   >**Note**: You will be prompted to provide an Admin password.
+1. Locate and select the **C:\\Allfiles\\M06\\firewall.json** file and select **Open**.
 
+1. Select **Save**.
 
-   ```powershell
-   $RGName = "Test-FW-RG"
-   
-   New-AzResourceGroupDeployment -ResourceGroupName $RGName -TemplateFile firewall.json -TemplateParameterFile firewall.parameters.json
-   ```
-1. When prompted for the ***adminPassword*** Enter **Pa55w.rd1234abc**
+1. Select **Edit parameters** and load the **C:\\Allfiles\\M06\\firewall.parameters.json** file.
 
-1. When the deployment is complete, Close **Cloud Shell**
+1. Select **Save**.
+
+1. Use the following information to complete the fields on the custom deployment page, leaving all other fields with the default value.
+
+    | Setting       | Value         |
+    | ---           | ---           |
+    | Subscription  | your Azure subscription |
+    | Resource group | `"Test-FW-RG"` (If necessary, select **Create new**) |
+    | Location | **UK West** |
+    | Vm Size | Leave default selection |
+    | Password      | **Pa55w.rd1234abc** |
+
+    >**Note**: If you receive an error that the VM size is unavailable, select "Change size" and select one of the other 2  SKU's that are available.
+
+1. Select **Review + Create** and then select **Create**.
+
+   >**Note**: Wait for the deployment to complete before moving on to the next step.
 
 1. Go to the Azure portal home page, and then select **Virtual Machines**.
 
@@ -138,9 +150,9 @@ In this task, you will create the workload virtual machine and place it in the W
 
 In this task, you will deploy the firewall into the virtual network with a firewall policy configured.
 
-1. On the Azure portal home page, select **Create a resource**, then in the search box, type **firewall** and select **Firewall** when it appears.
+1. On the Azure portal home page, select **Create a resource**, then in the search box, type **firewall** and select **Firewalls** when it appears.
 
-1. On the **Firewall** page, select **Create**.
+1. On the **Azure Firewalls** page, select **Create**.
 
 1. On the **Basics** tab, create a firewall using the information in the table below.
 
@@ -170,7 +182,7 @@ In this task, you will deploy the firewall into the virtual network with a firew
    | Choose a virtual network | Select: **Use existing**  |
    | Virtual network     | Select **Test-FW-VN** from drop-down list.                           |
    
->**Note:** If you get an Error message about Force Tunneling then **De-Select** the tick box for **'Enable Firewall Management NIC'**. 
+   >**Note:** If you get an Error message about Force Tunneling then **De-Select** the tick box for **'Enable Firewall Management NIC'**. 
 
 
 1. Add a new Public IP Address
@@ -180,27 +192,29 @@ In this task, you will deploy the firewall into the virtual network with a firew
    | Public IP address        | Select **Add new**|
    | Name                     | **fw-pip**        |
 
-2. Click **OK**
+1. Click **OK**
 
    ![Add public IP address to firewall](../media/assign-public-ip-to-firewall.png)
 
-3. Review all the settings to ensure they match the screenshot below.
+1. Review all the settings to ensure they match the screenshot below.
 
    ![Create a firewall - review settings](../media/review-all-configurations-for-firewall.png)
    
-1. Select **Tags**
+1. Select **Next:Advanced>**
 
-4. Select **Review + create**.
+1. Select **Next Tags>**
 
-5. Select **Create** and wait for the firewall deployment to complete.
+1. Select **Review + create**.
 
-6. When deployment of the firewall is completed, select **Go to resource**.
+1. Select **Create** and wait for the firewall deployment to complete.
 
-7. On the **Overview** page of **Test-FW01**, on the right of the page, take a note of the **Firewall private IP** for this firewall (e.g., **10.0.1.4**).
+1. When deployment of the firewall is completed, select **Go to resource**.
 
-8. In the menu on the left, under **Settings**, select **Public IP configuration**.
+1. On the **Overview** page of **Test-FW01**, on the right of the page, take a note of the **Firewall private IP** for this firewall (e.g., **10.0.1.4**).
 
-9.  Take a note of the address under **IP Address** for the **fw-pip** public IP configuration (e.g., **20.90.136.51**).
+1. In the menu on the left, under **Settings**, select **Public IP configuration**.
+
+1.  Take a note of the address under **IP Address** for the **fw-pip** public IP configuration (e.g., **20.90.136.51**).
 
  
 
