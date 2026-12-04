@@ -44,7 +44,7 @@ In this section, you will create a virtual network and a subnet.
    | Subscription   | Select your subscription                   |
    | Resource group | Select **Create  new**  Name: **IntLB-RG** |
    | Name           | **IntLB-VNet**                             |
-   | Region         | **(Asia) SouthEast Asia**                           |
+   | Region         | **(UK) UK West**                           |
 
 1. Click **Next**.
 
@@ -110,7 +110,7 @@ In this section, you will create three VMs, that will be in the same availabilit
    | Subscription          | Select your subscription |
    | Resource group        | **IntLB-RG**             |
    | Name                  | **myIntLoadBalancer**    |
-   | Region                | **(Asia) SouthEast Asia**         |
+   | Region                | **(UK) UK West**         |
    | SKU                   | **Standard**             |
    | Type                  | **Internal**             |
    | Tier                  | **Regional**             |
@@ -208,10 +208,10 @@ In this section, you will create a test VM, and then test the load balancer.
    | Subscription         | Select your subscription                     |
    | Resource group       | **IntLB-RG**                                 |
    | Virtual machine name | **myTestVM**                                 |
-   | Region               | **(Asia) SouthEast Asia**                             |
+   | Region               | **(UK) UK West**                             |
    | Availability options | **No infrastructure redundancy required**    |
    | Image                | **Windows Server 2019 Datacenter - Gen 2**   |
-   | Size                 | **Standard_DS2_v3 - 2 vcpu, 8 GiB memory** |
+   | Size                 | **Standard_DS2_v5 - 2 vcpu, 8 GiB memory** |
    | Username             | **TestUser**                                 |
    | Password             | **Pa55w.rd1234abc**                            |
    | Confirm password     | **Re-Enter your password as above**                            |
