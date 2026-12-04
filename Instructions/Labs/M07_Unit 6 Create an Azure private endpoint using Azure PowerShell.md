@@ -223,7 +223,7 @@ $vmConfig = New-AzVMConfig @parameters2 | Set-AzVMOperatingSystem -Windows @para
 
 ## Create the virtual machine ##
 
-New-AzVM -ResourceGroupName 'CreatePrivateEndpointQS-rg' -Location 'southeastasia' -VM $vmConfig 
+New-AzVM -ResourceGroupName 'CreatePrivateEndpointQS-rg' -Location 'ukwest' -VM $vmConfig 
 
 
 ```
